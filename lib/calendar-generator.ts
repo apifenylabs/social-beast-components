@@ -130,7 +130,7 @@ const FILLERS: Record<string, string[]> = {
   "bts-tools_ai_tool": ["DeepSeek-chat via OpenClaw", "Claude + DeepSeek ensemble", "OpenClaw sub-agent orchestration"],
   "bts-tools_hosting": ["Vercel (all 6 sites)", "Vercel Pro — 6 projects, 1 dashboard"],
   "bts-tools_cost": ["$0.65", "~$0.65", "less than $1"],
-  bts-tools_linkedin_platform: ["Twitter/X, LinkedIn", "Twitter + LinkedIn", "all 5 platforms"],
+  "bts-tools_linkedin_platform": ["Twitter/X, LinkedIn", "Twitter + LinkedIn", "all 5 platforms"],
   // Humor
   "hr-dev-life_time_later": ["3 hours", "6 hours", "the next morning", "a full weekend"],
   "hr-dev-life_unexpected_result": ["I've refactored the entire component tree", "I've somehow broken the build on all 6 sites", "I'm now reading about state machines at 2 AM", "I've created 3 new bugs in the process"],
@@ -140,7 +140,7 @@ const FILLERS: Record<string, string[]> = {
   "uw-testimonial_quote": ["This tool saved me hours of manual posting every week", "I finally have a consistent content schedule", "The analytics are a game changer for understanding my audience", "I built my entire content strategy around this"],
   "uw-testimonial_username": ["@indiehacker_sam", "Sarah from TravelCo", "@buildermike", "Jessica, solo founder"],
   "uw-testimonial_product": ["Social Beast", "the content calendar", "the platform scheduler"],
-  "uw-testimonial_outcome": ["doubled their posting frequency without extra effort", ["schedules 2 weeks of content in 30 minutes"], "grew their Twitter following 3x in a month"],
+  "uw-testimonial_outcome": ["doubled their posting frequency without extra effort", "schedules 2 weeks of content in 30 minutes", "grew their Twitter following 3x in a month"],
 };
 
 function fillTemplate(
@@ -230,8 +230,9 @@ export async function generateWeek(
       // Create the post in localStorage
       const post = await createPost({
         content,
-        platform: slot.platform,
+        platform: slot.platform as Platform,
         status: "draft",
+        postedAt: null,
         mediaUrls: [],
         affiliateLinks: [],
         scheduledFor: scheduledDate.toISOString(),

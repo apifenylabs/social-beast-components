@@ -146,7 +146,7 @@ export const CONTENT_BUCKETS: ContentBucket[] = [
         title: "User testimonial share",
         platforms: ["twitter", "linkedin"],
         body:
-          '"{{quote}}" — {{username}}\n\n{{username}} used {{product}} to {{outcome}}.\n\nStories like this are why I build. 🙏\n\n{{link}}\n\n#customerlove #testimonial",
+          `"{{quote}}" — {{username}}\n\n{{username}} used {{product}} to {{outcome}}.\n\nStories like this are why I build. 🙏\n\n{{link}}\n\n#customerlove #testimonial`,
       },
       {
         id: "uw-use-case",
